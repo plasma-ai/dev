@@ -85,7 +85,7 @@ The workspace root holds two directories alongside the repos:
   run `git worktree add ../worktrees/<repo_name>-<short_name> -b <branch>` from
   the repo's main checkout. For PR work, keep the main checkout on the user's
   own branch and preserve their staged and unstaged work. Never develop a PR
-  branch in it.
+  branch in it. Once the PR merges, remove its worktree and its local branch.
 
 ### Plan Files
 
@@ -224,8 +224,8 @@ and recipes for common tasks.
   `wiki map --path patterns/patterns` and read the few pages covering your
   surface; use `recipes/` for common tasks (adding a CLI command, scaffolding a
   package, standing up a test suite). The wiki wins over any pattern summary in
-  a repo file; when a page and the local code you are editing disagree, the
-  local code wins — flag the discrepancy rather than fixing it silently.
+  a repo file; when a page and the local code you are editing disagree, resolve
+  it by what is correct (see Adapting to the Codebase).
 - **Maintain it as conventions evolve.** When a new convention is ruled, a
   pattern changes, or you discover an undocumented one worth recording, update
   the corresponding page per `patterns/AGENTS.md`, then run `wiki update` and
