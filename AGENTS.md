@@ -62,6 +62,12 @@ remains in effect within that scope until the user asks to change it.
   ..." footers or tool badges to PRs or issues either; the co-author trailer is
   the only attribution that belongs anywhere. Harness trailers found in existing
   git history are defects, not a pattern to imitate.
+- **No private names in public repos.** A public repository never names a
+  private repository or its contents — not a project, a page, a path, or the
+  agent that maintains it — in files, commit messages, branch names, or PR and
+  issue text. A comment or doc states its own reason instead of pointing at a
+  private source. A generic phrase such as "the org's code conventions" names
+  nothing and is fine.
 
 ### Plan Files
 
@@ -162,9 +168,11 @@ ramp-up.
 - **Pattern discovery over pattern memorization.** When working in a file, treat
   the local code as the authority. If a file uses a pattern not documented here,
   adopt it — don't introduce the documented pattern as a "correction."
-- **Resolve conflicts in favor of local code.** If a documented pattern
-  conflicts with what you see in the file you're editing, follow the file. Flag
-  the discrepancy but don't "fix" it unilaterally.
+- **Resolve conflicts by what is correct.** When a documented pattern and the
+  code you're editing disagree, choose whichever gives the better code: change
+  the code to the pattern when that improves it; otherwise keep the code and
+  record the departure — a comment at the site, or one sentence in the
+  repository's `AGENTS.md` when it recurs.
 - **New patterns propagate by observation.** The codebase evolves. When you
   encounter a pattern that's clearly intentional but not documented, follow it
   in your new code. The user will correct you if it's a mistake.
