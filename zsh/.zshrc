@@ -203,6 +203,9 @@ export DEFAULT_SSH_KEY_PATH="$HOME/.ssh/id_ed25519"
 export SSH_KEY_ROOT="~/.ssh"
 export SSH_KEY_PATH="$HOME/.ssh"
 
+# Dev repo directory: the repo that supplies ~/.zshrc
+export DEV_DIR="${${(%):-%x}:A:h:h}"
+
 # Plans directory: scratch/plans beside the dev repo
 export PLANS_DIR="${PLANS_DIR:-${${(%):-%x}:A:h:h:h}/scratch/plans}"
 
@@ -592,4 +595,34 @@ plan () {
     } > "$FILE" || return 1
     # Print the created path
     echo "$FILE"
+}
+
+# Print geminisync usage
+_geminisync_usage () {
+    cat <<USAGE
+Usage: geminisync [options]
+
+Sync global Gemini / Antigravity config from dev/gemini into ~/.gemini.
+
+Options:
+    --check      Report drift without modifying ~/.gemini (exit 1 on drift)
+    --help|-h    Show this help message
+USAGE
+}
+
+# Sync global Gemini / Antigravity config into ~/.gemini
+geminisync () {
+    if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
+        _geminisync_usage
+        return 0
+    fi
+    "$DEV_DIR/scripts/sync-gemini.sh" "$@"
+}
+
+# Warn if ~/.gemini config has drifted from dev before launching agy
+agy () {
+    if [[ -t 2 && -x "$DEV_DIR/scripts/sync-gemini.sh" ]]; then
+        "$DEV_DIR/scripts/sync-gemini.sh" --check || echo "Run 'geminisync' to sync ~/.gemini from dev" >&2
+    fi
+    command agy "$@"
 }
