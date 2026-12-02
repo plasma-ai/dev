@@ -382,7 +382,9 @@ Lay the batch out so it can be scanned and answered quickly:
   (single-question groups are allowed but discouraged). Number questions with
   their group letter (A1, A2, ..., B1, B2, ...), or plainly (1, 2, 3, ...) when
   there are no groups. Give each question lettered options (a, b, c, ...), where
-  (a) is always the recommendation (with a short reason).
+  (a) is always the recommendation (with a short reason). A question with no
+  recommendation says so in its option (a), which then reads
+  `- (a) **No recommendation.**`, and its real options follow from (b).
 - **Option layout.** List the options as dash items directly under the
   question's context, one option per item — `- (a) ...`, `- (b) ...` — with a
   blank line before the list and wrapped lines indented two spaces to sit under

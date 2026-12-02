@@ -16,20 +16,21 @@ write access, you can fork the repo to maintain your own version.
 
 ```
 dev/
-├── AGENTS.md       # Shared agent instructions (ground truth)
 ├── agents/         # Generic agent config discovered through .agents/
 ├── claude/         # Claude Code (CLAUDE.md -> ../AGENTS.md, settings, skills)
 ├── codex/          # Codex (config.toml, AGENTS.md -> ../AGENTS.md, skills)
 ├── cursor/         # Cursor settings, keybindings, extensions
-├── vscode/         # VS Code settings, keybindings, extensions
-├── git/            # Global gitignore
+├── gemini/         # Gemini / Antigravity (global settings)
 ├── ghostty/        # Ghostty terminal config
+├── git/            # Global gitignore
 ├── iterm/          # iTerm2 settings
-├── tmux/           # tmux config
 ├── starship/       # Starship prompt config
+├── tmux/           # tmux config
+├── vscode/         # VS Code settings, keybindings, extensions
 ├── zsh/            # Zsh configuration
-├── setup.sh        # Machine setup script
-└── README.md
+├── AGENTS.md       # Shared agent instructions (ground truth)
+├── README.md
+└── setup.sh        # Machine setup script
 ```
 
 Personal branches may add additional directories as needed.
@@ -48,6 +49,13 @@ To symlink the agent config (`.agents/`, `.claude/`, `.codex/`) into a project,
 run `agentconf <project> [<dev-path>]` from the parent of `dev/` (or `agentconf`
 from inside the project). `<dev-path>` defaults to `../dev`. The function is
 defined in `zsh/.zshrc`.
+
+Antigravity reads global config from `~/.gemini/` rather than from a workspace
+directory. `setup.sh` runs `scripts/sync-gemini.sh` to merge
+`gemini/settings.json` into `~/.gemini/antigravity-cli/settings.json`
+(preserving runtime keys such as `model` and `trustedWorkspaces`). Run
+`geminisync` (or `geminisync --check`) to re-sync or detect drift; launching
+`agy` interactively warns on drift. Both functions are defined in `zsh/.zshrc`.
 
 The `plan` command (also defined in `zsh/.zshrc`) writes timestamped plan files
 to `$PLANS_DIR`, which defaults to `scratch/plans` beside the `dev` repo that
@@ -99,13 +107,17 @@ Following installation, open iTerm2 and navigate via the menu bar to
 asked whether to save current settings, choose "Don't Copy". Restart iTerm2 to
 load the settings.
 
+Following first sign-in to Antigravity, run `/config` in `agy` and set
+`Enable Telemetry` to off. Antigravity stores that choice with your Google
+account, so `setup.sh` cannot set it.
+
 ## Skills
 
 All agent skills live in `agents/skills/`; `claude/skills/` and `codex/skills/`
 are symlinks to it. Through the parent-directory symlinks created by `setup.sh`
 and `agentconf`, agents discover the skills at:
 
-- `.agents/skills/` — read natively by Codex
+- `.agents/skills/` — read natively by Codex, Antigravity, etc.
 - `.claude/skills/` — read by Claude Code
 - `.codex/skills/` — future-proofing, should Codex add that scan path
 

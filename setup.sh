@@ -244,9 +244,13 @@ if [[ "$REPAIR" == false ]]; then
     brew install awscli
     # install AI tools
     curl -fsSL https://claude.ai/install.sh | bash
-    # CODEX_NON_INTERACTIVE declines the installer's prompts, including its
-    # offer to start Codex, which breaks the script if accepted
+    # (CODEX_NON_INTERACTIVE declines prompts that would break the script)
     curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 bash
+    # (throwaway HOME keeps the installer from editing ~/.zshrc)
+    AGY_BIN="$HOME/.local/bin"
+    AGY_HOME="$(mktemp -d)"
+    curl -fsSL https://antigravity.google/cli/install.sh | PATH="$AGY_BIN:$PATH" HOME="$AGY_HOME" bash -s -- --dir "$AGY_BIN"
+    rm -rf "$AGY_HOME"
     brew install opencode
 fi
 
@@ -492,6 +496,10 @@ fi
 
 # load agentlink from .zshrc and link the shared agent config into the parent
 zsh -fc 'source ~/.zshrc && cd .. && agentlink "$1"' -- "$SCRIPT_DIR"
+
+# sync global Gemini / Antigravity config (~/.gemini)
+echo "==> configuring gemini"
+"$SCRIPT_DIR/scripts/sync-gemini.sh"
 
 # ------ editors
 
