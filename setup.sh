@@ -266,7 +266,7 @@ if [[ "$MACOS" == true ]] && [[ "$HEADLESS" == false ]] && [[ "$REPAIR" == false
     brew install --cask iterm2
     # install editors
     brew install --cask visual-studio-code
-    brew install --cask cursor
+    brew install --cask grok-build-app
     brew install --cask obsidian
     # install AI tools
     brew install --cask claude
@@ -530,27 +530,27 @@ if [[ "$MACOS" == true ]] && [[ "$HEADLESS" == false ]]; then
         ln -sfn "$(pwd)/vscode/yaml-doc" "$HOME/.vscode/extensions/yaml-doc"
         echo "Linked ~/.vscode/extensions/yaml-doc -> vscode/yaml-doc"
     fi
-    # configure Cursor
-    CURSOR_PATH="/Applications/Cursor.app"
-    if [[ -d "$CURSOR_PATH" ]]; then
-        CURSOR_LIB="$HOME/Library/Application Support/Cursor"
-        mkdir -p "$CURSOR_LIB/User/"
+    # configure Grok Build (its config directories keep the Cursor name)
+    GROK_BUILD_PATH="/Applications/Grok Build.app"
+    if [[ -d "$GROK_BUILD_PATH" ]]; then
+        GROK_BUILD_LIB="$HOME/Library/Application Support/Cursor"
+        mkdir -p "$GROK_BUILD_LIB/User/"
         for f in cursor/*.json; do
-            ln -sfn "$(pwd)/$f" "$CURSOR_LIB/User/$(basename "$f")"
-            echo "Linked $CURSOR_LIB/User/$(basename "$f") -> $f"
+            ln -sfn "$(pwd)/$f" "$GROK_BUILD_LIB/User/$(basename "$f")"
+            echo "Linked $GROK_BUILD_LIB/User/$(basename "$f") -> $f"
         done
     fi
-    if [[ "$REPAIR" == false ]] && command -v cursor &>/dev/null; then
-        cursor --install-extension anysphere.remote-ssh
-        cursor --install-extension github.vscode-pull-request-github
-        cursor --install-extension donjayamanne.python-extension-pack
-        cursor --install-extension yzhang.markdown-all-in-one
-        cursor --install-extension tamasfe.even-better-toml
-        cursor --install-extension repreng.csv
-        cursor --install-extension james-yu.latex-workshop
-        cursor --install-extension tecosaur.latex-utilities
-        cursor --install-extension streetsidesoftware.code-spell-checker
-        cursor --install-extension sainnhe.gruvbox-material
+    if [[ "$REPAIR" == false ]] && command -v grok-build &>/dev/null; then
+        grok-build --install-extension anysphere.remote-ssh
+        grok-build --install-extension github.vscode-pull-request-github
+        grok-build --install-extension donjayamanne.python-extension-pack
+        grok-build --install-extension yzhang.markdown-all-in-one
+        grok-build --install-extension tamasfe.even-better-toml
+        grok-build --install-extension repreng.csv
+        grok-build --install-extension james-yu.latex-workshop
+        grok-build --install-extension tecosaur.latex-utilities
+        grok-build --install-extension streetsidesoftware.code-spell-checker
+        grok-build --install-extension sainnhe.gruvbox-material
         mkdir -p "$HOME/.cursor/extensions"
         ln -sfn "$(pwd)/cursor/yaml-doc" "$HOME/.cursor/extensions/yaml-doc"
         echo "Linked ~/.cursor/extensions/yaml-doc -> cursor/yaml-doc"

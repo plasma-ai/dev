@@ -39,7 +39,7 @@
         "latex": true
     },
     // Python
-    // NOTE: Pylance is unavailable in Cursor
+    // NOTE: Pylance is unavailable in Grok Build
     "python.languageServer": "None",
     "python.analysis.autoImportCompletions": false,
     "python.analysis.diagnosticSeverityOverrides": {
