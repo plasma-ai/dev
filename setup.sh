@@ -266,7 +266,6 @@ if [[ "$MACOS" == true ]] && [[ "$HEADLESS" == false ]] && [[ "$REPAIR" == false
     brew install --cask iterm2
     # install editors
     brew install --cask visual-studio-code
-    brew install --cask cursor
     brew install --cask obsidian
     # install AI tools
     brew install --cask claude
@@ -529,31 +528,6 @@ if [[ "$MACOS" == true ]] && [[ "$HEADLESS" == false ]]; then
         mkdir -p "$HOME/.vscode/extensions"
         ln -sfn "$(pwd)/vscode/yaml-doc" "$HOME/.vscode/extensions/yaml-doc"
         echo "Linked ~/.vscode/extensions/yaml-doc -> vscode/yaml-doc"
-    fi
-    # configure Cursor
-    CURSOR_PATH="/Applications/Cursor.app"
-    if [[ -d "$CURSOR_PATH" ]]; then
-        CURSOR_LIB="$HOME/Library/Application Support/Cursor"
-        mkdir -p "$CURSOR_LIB/User/"
-        for f in cursor/*.json; do
-            ln -sfn "$(pwd)/$f" "$CURSOR_LIB/User/$(basename "$f")"
-            echo "Linked $CURSOR_LIB/User/$(basename "$f") -> $f"
-        done
-    fi
-    if [[ "$REPAIR" == false ]] && command -v cursor &>/dev/null; then
-        cursor --install-extension anysphere.remote-ssh
-        cursor --install-extension github.vscode-pull-request-github
-        cursor --install-extension donjayamanne.python-extension-pack
-        cursor --install-extension yzhang.markdown-all-in-one
-        cursor --install-extension tamasfe.even-better-toml
-        cursor --install-extension repreng.csv
-        cursor --install-extension james-yu.latex-workshop
-        cursor --install-extension tecosaur.latex-utilities
-        cursor --install-extension streetsidesoftware.code-spell-checker
-        cursor --install-extension sainnhe.gruvbox-material
-        mkdir -p "$HOME/.cursor/extensions"
-        ln -sfn "$(pwd)/cursor/yaml-doc" "$HOME/.cursor/extensions/yaml-doc"
-        echo "Linked ~/.cursor/extensions/yaml-doc -> cursor/yaml-doc"
     fi
 fi
 

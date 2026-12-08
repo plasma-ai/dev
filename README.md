@@ -19,7 +19,6 @@ dev/
 ├── agents/         # Generic agent config discovered through .agents/
 ├── claude/         # Claude Code (CLAUDE.md -> ../AGENTS.md, settings, skills)
 ├── codex/          # Codex (config.toml, AGENTS.md -> ../AGENTS.md, skills)
-├── cursor/         # Cursor settings, keybindings, extensions
 ├── gemini/         # Gemini / Antigravity (global settings)
 ├── ghostty/        # Ghostty terminal config
 ├── git/            # Global gitignore
