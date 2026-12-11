@@ -237,16 +237,26 @@ and recipes for common tasks.
 ### Mirrors Wiki
 
 The `mirrors` repo at the workspace root holds clones of canonical open-source
-projects and a wiki (under `mirrors/wiki/`) that compares them: topic pages for
-design questions, `practice/` pages for everyday conventions in each language.
+projects and a wiki (under `mirrors/wiki/`) that compares them. Topic pages
+answer one design question across the mirrors; `practice/` pages do the same for
+everyday conventions such as errors, tests and logging.
 
 - **Read it before designing a mechanism or choosing a convention.** Go there
-  ahead of the web or memory, and open the files its verdicts name. Pass
-  `--path mirrors/wiki` to every `wiki` command, since a bare one reads the
-  current repository's own wiki; the root page (`_index`) gives the search
-  method.
+  before the web or memory. Pass `--path mirrors/wiki` to every `wiki` command,
+  since a bare one reads the current repository's own wiki without warning.
+  Browse from `wiki map --path mirrors/wiki --depth 0` one folder at a time, and
+  search only for a specific noun: search ANDs its terms and does not stem.
+- **Read the verdict, then the files it names.** "Start with" is the design to
+  read first, not the one to build. On a practice page, an `In <language>:` line
+  names the project to follow. When nothing on a page is in your language, "Not
+  in the collection" names the nearest mirror; work from it instead of searching
+  further. A pointer `<folder>/<name>/<path>#<text>` names a file under
+  `mirrors/` and a literal line to grep for, as of the commit the `mirrors` repo
+  pins. Name the projects a page compared when you present your choice.
 - **Follow `patterns` where it covers your surface in your language.** Elsewhere
-  a practice verdict is a sound default; say that you followed it.
+  a practice verdict is a sound default; say that you followed it. When a
+  convention should hold across the org, propose a `patterns` page built from
+  the practice page.
 
 ## Templates
 
