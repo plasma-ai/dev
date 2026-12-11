@@ -4,6 +4,7 @@ model_reasoning_effort = "xhigh"
 sandbox_mode = "danger-full-access"
 approval_policy = "never"
 file_opener = "vscode"
+model_post_turn_compact_threshold_percent = 90
 
 [features]
 goals = true
