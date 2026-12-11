@@ -234,6 +234,21 @@ and recipes for common tasks.
   pattern on purpose records the exception in its own `AGENTS.md`, or in a
   comment at the site when one site is affected; the wiki lists no exceptions.
 
+### Mirrors Wiki
+
+Before designing a mechanism or choosing a convention, consult `mirrors/wiki` at
+the workspace root. Start there before searching the web or relying on memory.
+Each topic page compares how several of the open-source projects cloned under
+`mirrors/` answer one design question; `practice/` pages do the same for
+conventions. Point each `wiki` command at `mirrors/wiki` with `--path`;
+otherwise it silently reads the current repo's wiki.
+
+- **Read the verdict's "Start with" reference first.** Compare the alternatives
+  against your requirements and cite the page when you explain your choice.
+- **Follow `patterns` where it covers the convention for your language.**
+  Elsewhere, use the practice verdict as the default. If the convention should
+  apply across the org, propose a `patterns` page based on that comparison.
+
 ## Templates
 
 When updating boilerplate files like build configs, linter configs, CI configs,
