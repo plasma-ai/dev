@@ -525,6 +525,7 @@ if [[ "$MACOS" == true ]] && [[ "$HEADLESS" == false ]]; then
         code --install-extension tecosaur.latex-utilities
         code --install-extension streetsidesoftware.code-spell-checker
         code --install-extension jpcrs.gruvbox-material-modern
+        code --install-extension wheredoesyourmindgo.gruvbox-concoctis
         mkdir -p "$HOME/.vscode/extensions"
         ln -sfn "$(pwd)/vscode/yaml-doc" "$HOME/.vscode/extensions/yaml-doc"
         echo "Linked ~/.vscode/extensions/yaml-doc -> vscode/yaml-doc"

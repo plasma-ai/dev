@@ -9,7 +9,7 @@
     "workbench.tree.indent": 12,
     "workbench.editor.empty.hint": "hidden",
     "workbench.activityBar.location": "default",
-    "workbench.colorTheme": "Gruvbox Material Modern - Medium",
+    "workbench.colorTheme": "gruvboxConcoctis dark hard",
     "workbench.editorAssociations": {
         "*.ipynb": "jupyter-notebook",
         "*.pdf": "latex-workshop-pdf-hook"
